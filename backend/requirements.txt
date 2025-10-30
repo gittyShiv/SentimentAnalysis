@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+transformers
+torch
+nltk
+praw
+pandas
+geopy
+spacy
+scikit-learn
+python-multipart
+pydantic
+requests
