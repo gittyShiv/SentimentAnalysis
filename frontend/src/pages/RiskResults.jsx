@@ -55,18 +55,17 @@ export default function RiskResults() {
   const rawCounts = result.counts_risk || {};
   const counts = normalizeRiskCounts(rawCounts);
 
-  // prepare labels and chart
   const labels = ["Low", "Moderate", "High"];
   const values = labels.map((l) => counts[l] || 0);
   const colors = ["#27ae60", "#f39c12", "#c0392b"];
   const data = { labels, datasets: [{ data: values, backgroundColor: colors }] };
 
-  // sample_rows from backend, fallback empty
+
   const allSamples = result.sample_rows || [];
   const totalPosts = Object.values(result.counts_risk || {}).reduce((a, b) => a + b, 0) || allSamples.length || 0;
 
   function openModalForCategory(category) {
-    // filter sample rows for category (normalize keys)
+  
     const filtered = allSamples.filter((s) => {
       const key = s.Risk_Level ?? s.risk_level ?? s.Risk ?? s.Risk_Adjusted ?? s.riskAdjusted ?? s.Risk_Level;
       if (!key) return false;
@@ -78,7 +77,7 @@ export default function RiskResults() {
     });
     setModalTitle(`${category} samples`);
     setModalSamples(filtered);
-    // set counts for percentage
+    
     setModalCategoryCount(counts[category] || filtered.length);
     setModalTotalCount(totalPosts);
     setModalOpen(true);

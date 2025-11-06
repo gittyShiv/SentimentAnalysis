@@ -4,7 +4,6 @@ import praw
 import time
 from typing import List, Optional
 
-# Reads Reddit credentials from env vars
 REDDIT_CLIENT_ID = os.getenv("REDDIT_CLIENT_ID")
 REDDIT_CLIENT_SECRET = os.getenv("REDDIT_CLIENT_SECRET")
 REDDIT_USER_AGENT = os.getenv("REDDIT_USER_AGENT", "RedditRiskAnalyzer/0.1")
@@ -45,7 +44,7 @@ def fetch_reddit_data_with_limit(limit: int = 300, subreddits: Optional[List[str
             break
         time.sleep(1)
     df = pd.DataFrame(rows)
-    # minimal cleaning: create Combined_Text column
+
     df["Cleaned_Title"] = df["Title"].fillna("").str.lower()
     df["Cleaned_Content"] = df["Content"].fillna("").str.lower()
     df["Combined_Text"] = df["Cleaned_Title"] + " " + df["Cleaned_Content"]

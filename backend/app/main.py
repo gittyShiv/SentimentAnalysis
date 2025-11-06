@@ -9,22 +9,21 @@ from .schemas import StartRequest, JobStatusResponse, ResultsResponse
 
 app = FastAPI(title="Reddit Risk Analyzer API")
 
-# Allow CORS from frontend dev server
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # set to frontend origin in production
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-model_server = ModelServer()  # loads model, tokenizer, label encoder, etc.
+model_server = ModelServer()
 
 @app.post("/api/start-analysis", response_model=dict)
 async def start_analysis(request: StartRequest, background_tasks: BackgroundTasks):
     job_id = str(uuid4())
     JOBS[job_id] = {"status": "queued", "progress": 0, "result": None, "error": None}
-    # run job in background
+   
     background_tasks.add_task(run_job, job_id, request)
     return {"job_id": job_id}
 
@@ -33,19 +32,19 @@ async def run_job(job_id: str, request: StartRequest):
         JOBS[job_id]["status"] = "running"
         JOBS[job_id]["progress"] = 5
 
-        # Fetch reddit posts (fetch_reddit_data_with_limit returns a DataFrame)
+    
         df = fetch_reddit_data_with_limit(limit=request.n_posts, subreddits=request.subreddits, keywords=request.keywords)
         JOBS[job_id]["progress"] = 30
 
-        # Run classification (returns dataframe with Sentiment and Risk_Level columns)
+     
         classified_df = model_server.classify_posts_df(df, batch_size=32)
         JOBS[job_id]["progress"] = 80
 
-        # Extract top locations for high risk (returns list of dicts)
+        
         top_locations = model_server.get_top_locations(classified_df, top_n=5)
         JOBS[job_id]["progress"] = 95
 
-        # Prepare result summary
+        
         result = {
             "counts_sentiment": classified_df["Sentiment"].value_counts().to_dict(),
             "counts_risk": classified_df["Risk_Level"].value_counts().to_dict(),

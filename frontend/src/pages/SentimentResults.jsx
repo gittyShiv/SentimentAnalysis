@@ -7,7 +7,7 @@ import { Chart, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from "
 Chart.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 function normalizeSentimentCounts(rawCounts = {}) {
-  // Ensure canonical categories: Positive, Neutral, Negative
+  
   const counts = { Positive: 0, Neutral: 0, Negative: 0 };
 
   const mapKey = (k) => {
@@ -16,14 +16,14 @@ function normalizeSentimentCounts(rawCounts = {}) {
     if (s.includes("positive") || s === "pos" || s === "1") return "Positive";
     if (s.includes("neutral") || s === "neu" || s === "0") return "Neutral";
     if (s.includes("negative") || s === "neg" || s === "-1") return "Negative";
-    // fallback numeric
+    
     if (!isNaN(Number(s))) {
       const n = Number(s);
       if (n > 0) return "Positive";
       if (n === 0) return "Neutral";
       if (n < 0) return "Negative";
     }
-    // fallback: treat as Neutral
+    
     return "Neutral";
   };
 
@@ -75,12 +75,12 @@ export default function SentimentResults() {
     ]
   };
 
-  // sample_rows from backend
+  
   const allSamples = result.sample_rows || [];
   const totalPosts = Object.values(result.counts_sentiment || {}).reduce((a, b) => a + b, 0) || allSamples.length || 0;
 
   function openModalForSentiment(category) {
-    // filter sample rows for sentiment (common field names: Sentiment or sentiment)
+    
     const filtered = allSamples.filter((s) => {
       const key = s.Sentiment ?? s.sentiment ?? s.sentiment_label ?? s.SentimentLabel;
       if (!key) return false;

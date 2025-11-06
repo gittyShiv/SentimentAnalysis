@@ -2,7 +2,6 @@ import React, { useMemo } from "react";
 import { MapContainer, TileLayer, Marker, Popup, Tooltip } from "react-leaflet";
 import L from "leaflet";
 
-// Inline SVG marker generator (returns a data URI) for a modern circular marker with count badge
 function makeMarkerIcon(color = "#c0392b", count = null) {
   const badge = count !== null ? `<g transform="translate(22,2)"><circle cx="12" cy="12" r="12" fill="#111" /><text x="12" y="16" font-size="12" text-anchor="middle" fill="#fff" font-family="Inter, Arial">${count}</text></g>` : "";
   const svg = `
@@ -17,7 +16,6 @@ function makeMarkerIcon(color = "#c0392b", count = null) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-// helper to create Leaflet icon
 function makeIcon(color, count) {
   return new L.Icon({
     iconUrl: makeMarkerIcon(color, count),
@@ -29,19 +27,17 @@ function makeIcon(color, count) {
   });
 }
 
-// Normalize top_locations shape and filter only HIGH risk
 function topFiveHighRiskLocations(topLocations = []) {
-  // Each location expected: { address, count, lat, lon, risk } or similar
-  // Filter to only those that are tagged as high-risk OR were derived from high-risk posts
+
   const high = (topLocations || []).filter((t) => {
-    // if location object carries source risk flag:
+    
     if (t.risk && String(t.risk).toLowerCase().includes("high")) return true;
-    // sometimes top_locations only include high-risk because backend filtered — accept them
+    
     if (!t.risk && t.count) return true;
     return false;
   });
 
-  // sort by mentions (count) descending and take top 5
+  
   const sorted = high.slice().sort((a, b) => (b.count || 0) - (a.count || 0));
   return sorted.slice(0, 5);
 }
@@ -71,10 +67,10 @@ export default function GeoResults() {
     );
   }
 
-  // center the map on the first location or global fallback
+  
   const center = [top5[0].lat || top5[0].latitude || 0, top5[0].lon || top5[0].longitude || 0];
 
-  // prepare nicer items for the list
+  
   const listItems = top5.map((t, idx) => ({
     id: idx,
     title: t.address || t.display_name || t.name || `Location ${idx + 1}`,
@@ -92,7 +88,7 @@ export default function GeoResults() {
           <MapContainer center={center} zoom={4} style={{ height: "520px", width: "100%" }} scrollWheelZoom={true}>
             <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
             {listItems.map((loc, i) => {
-              // color by rank: 1 -> red, 2 -> orange, 3 -> amber, others -> greenish
+              
               const color = i === 0 ? "#c0392b" : i === 1 ? "#d35400" : i === 2 ? "#f39c12" : "#27ae60";
               const icon = makeIcon(color, loc.count);
               return (

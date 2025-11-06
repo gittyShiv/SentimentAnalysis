@@ -1,15 +1,5 @@
 import React, { useState, useMemo } from "react";
 
-/**
- * Props:
- * - open: bool
- * - onClose: func
- * - title: string
- * - samples: array of post objects (should contain Combined_Text, Title, URL, Upvotes, Comments, Timestamp, Sentiment, Risk_Level)
- * - pageSize: number (default 10)
- * - totalCount: total number of posts in the latest result (optional, for percentage)
- * - categoryCount: number of posts in this category (optional, for percentage)
- */
 export default function SampleModal({ open, onClose, title, samples = [], pageSize = 10, totalCount = null, categoryCount = null }) {
   const [page, setPage] = useState(0);
 
@@ -56,8 +46,6 @@ export default function SampleModal({ open, onClose, title, samples = [], pageSi
     }
     navigator.clipboard.writeText(text);
   }
-
-  // compute percentage (if both provided)
   let percentageText = null;
   if (typeof totalCount === "number" && typeof categoryCount === "number" && totalCount > 0) {
     const pct = (categoryCount / totalCount) * 100;

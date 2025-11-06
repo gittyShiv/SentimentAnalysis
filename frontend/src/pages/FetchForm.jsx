@@ -24,7 +24,7 @@ export default function FetchForm() {
       setError(`Please choose ≤ ${maxPosts} posts for a single run.`);
       return false;
     }
-    // optional subreddit basic validation (no spaces, allow commas)
+    
     if (subreddits && /[^a-zA-Z0-9_,\s-]/.test(subreddits)) {
       setError("Subreddit names can only include letters, numbers, hyphens and commas.");
       return false;
@@ -58,14 +58,14 @@ export default function FetchForm() {
           sessionStorage.setItem("latestJobId", job_id);
           setStatus("Completed");
           setProgress(100);
-          // navigate to sentiment results for quick feedback
+          
           window.location.href = "/sentiment";
         } else if (stat.status === "failed") {
           finished = true;
           setStatus("Failed");
           setError("Analysis failed: " + (stat.error || "unknown error"));
         } else {
-          // step animation
+          
           await new Promise((r) => setTimeout(r, 1500));
         }
       }
@@ -78,7 +78,7 @@ export default function FetchForm() {
     }
   }
 
-  // quick preview: small explanation of what will run
+  
   function renderPreview() {
     const subsList = subreddits ? subreddits.split(",").map(s => s.trim()).filter(Boolean) : ["All tracked subreddits"];
     return (

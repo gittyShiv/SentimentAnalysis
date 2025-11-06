@@ -1,20 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-/**
- * Scrollable, interactive landing page using the Reddit palette.
- * Images referenced (place in public/images/):
- * - hero-1.jpg         (large hero image)
- * - gauge.jpg          (gauge image)
- * - reddit-icon.png    (logo)
- * - chat-wall.jpg      (speech bubble background)
- *
- * This component is responsive and uses CSS animations defined in src/styles/theme.css.
- */
 export default function Landing() {
   return (
     <div className="landing-page">
-      {/* Hero section */}
+      {}
       <section className="hero-section">
         <div className="hero-inner container">
           <div className="hero-left">
@@ -47,7 +37,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Features / How it works */}
+      {}
       <section className="how-section" id="howitworks">
         <div className="container how-inner">
           <h2 className="section-title">How it works</h2>
@@ -79,7 +69,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Visual showcase */}
+      {}
       <section className="showcase-section">
         <div className="container showcase-inner">
           <div className="show-left">
@@ -99,7 +89,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* CTA strip */}
+      {}
       <section className="cta-strip">
         <div className="container cta-inner">
           <div>
@@ -112,7 +102,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Footer info */}
+      {}
       <footer className="landing-footer">
         <div className="container footer-inner">
           <div className="footer-left">

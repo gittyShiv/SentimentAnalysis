@@ -4,12 +4,11 @@ from collections import Counter
 import time
 import os
 
-# IMPORTANT: make sure en_core_web_sm is installed before running:
-# python -m spacy download en_core_web_sm
+
 
 nlp = spacy.load("en_core_web_sm")
 geolocator = Nominatim(user_agent=os.getenv("GEOPY_USER_AGENT", "reddit-risk-analyzer"))
-GEOCODE_CACHE = {}  # simple in-memory cache; in production persist this
+GEOCODE_CACHE = {}
 
 def extract_location_from_text(text):
     doc = nlp(text)
@@ -23,7 +22,7 @@ def extract_location_from_text(text):
                 if place:
                     data = {"address": place.address, "lat": place.latitude, "lon": place.longitude, "name": candidate}
                     GEOCODE_CACHE[candidate] = data
-                    time.sleep(1)  # be polite with Nominatim
+                    time.sleep(1)
                     return data
             except Exception:
                 continue
@@ -43,7 +42,7 @@ def extract_locations_for_dataframe(df, risk_label_names=None, top_n=5):
     top = counts.most_common(top_n)
     result = []
     for addr, cnt in top:
-        # find one lat/lon for address
+        
         lat = next((l["lat"] for l in locations if l["address"] == addr), None)
         lon = next((l["lon"] for l in locations if l["address"] == addr), None)
         result.append({"address": addr, "count": cnt, "lat": lat, "lon": lon})
